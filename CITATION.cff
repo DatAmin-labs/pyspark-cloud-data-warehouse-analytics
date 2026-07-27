@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Cloud Data Warehousing and PySpark Analytics"
+type: software
+authors:
+  - family-names: "Adahman"
+    given-names: "Amin Mohammed"
+year: 2026
+license: MIT
+repository-code: "https://github.com/DatAmin-labs/pyspark-cloud-data-warehouse-analytics"
+abstract: >-
+  A PySpark data warehousing project using AdventureWorksDW to demonstrate
+  dimensional modelling, data-quality remediation, business analytics,
+  regression, and customer segmentation.
+keywords:
+  - Apache Spark
+  - PySpark
+  - data warehousing
+  - dimensional modelling
+  - cloud analytics
+  - customer segmentation

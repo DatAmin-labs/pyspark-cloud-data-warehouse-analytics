@@ -3,6 +3,8 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Apache Spark](https://img.shields.io/badge/Apache%20Spark-4.0-E25A1C?logo=apachespark&logoColor=white)](https://spark.apache.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](notebooks/pyspark-warehouse-analytics.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DatAmin-labs/pyspark-cloud-data-warehouse-analytics/blob/main/notebooks/pyspark-warehouse-analytics.ipynb)
+[![Smoke test](https://github.com/DatAmin-labs/pyspark-cloud-data-warehouse-analytics/actions/workflows/smoke-test.yml/badge.svg)](https://github.com/DatAmin-labs/pyspark-cloud-data-warehouse-analytics/actions/workflows/smoke-test.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 An end-to-end MSc Big Data coursework project that turns the AdventureWorksDW sample into an analysis-ready star schema with PySpark. It combines cloud data warehouse evaluation, dimensional modelling, data-quality remediation, exploratory analysis, regression, and customer segmentation.
@@ -151,6 +153,8 @@ The platform comparison is a point-in-time academic assessment; cloud features a
 |   `-- pyspark-warehouse-analytics.ipynb
 |-- report/
 |   `-- cloud-data-warehousing-analysis.pdf
+|-- scripts/                              # Fast end-to-end Spark validation
+|-- src/warehouse_analytics/              # Reusable warehouse pipeline
 |-- CITATION.cff
 |-- LICENSE
 |-- NOTICE
@@ -173,9 +177,30 @@ jupyter lab notebooks/pyspark-warehouse-analytics.ipynb
 
 The notebook automatically searches for the repository's `data/` directory. Run Jupyter from the repository root or from `notebooks/`.
 
+### Five-minute validation
+
+This command runs the reusable Spark pipeline against the included data and verifies the fact-table grain, date recovery, revenue reconciliation, and product joins:
+
+```bash
+python -m pip install -r requirements-smoke.txt
+python scripts/smoke_test.py
+```
+
+Expected checks include 60,398 fact rows, 14 original date-dimension matches, 60,398 recovered dates, and $29,358,677.22 reconciled revenue. GitHub Actions runs the same validation on every push and pull request.
+
+### Runtime expectations
+
+| Workflow | Typical requirement |
+|---|---|
+| Smoke test | Approximately 5-10 minutes on a first install, then under 2 minutes; 4 GB RAM |
+| Full local notebook | Approximately 15-30 minutes; Java 17 and 8 GB RAM minimum |
+| Google Colab | Approximately 10-25 minutes after repository clone and Spark installation |
+
+Actual times vary by hardware and package-download speed. Saved outputs allow reviewers to inspect the analysis without rerunning the full notebook.
+
 ### Google Colab
 
-Clone the repository into the Colab session, open the notebook, and run it from the cloned directory. The notebook also supports `/content/PBD_Datasets` and a `PBD_Datasets` folder in Google Drive.
+Use the **Open in Colab** badge at the top of this README. The setup cell clones the repository automatically when needed; it also supports `/content/PBD_Datasets` and a `PBD_Datasets` folder in Google Drive.
 
 ## Limitations and next steps
 
